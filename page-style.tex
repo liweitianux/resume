@@ -1,0 +1,41 @@
+% page-style.tex
+%
+% Optional header/footer abstraction for this LaTeX resume template.
+%
+% Input this file in your resume after \documentclass{resume}:
+%
+%   \input{page-style}
+%
+% Then customize the text with \renewcommand, for example:
+%
+%   \renewcommand*{\footerLeft}{Your Name \quad \today}
+%   \renewcommand*{\headerRight}{Software Engineer}
+%
+% This file only defines overridable macros and the fancyhdr page style.
+% It does not modify resume.cls or your resume source, and it takes no
+% effect unless you also issue \pagestyle{resume} (or otherwise activate
+% the style). Existing layouts are therefore fully backward compatible.
+
+\usepackage{fancyhdr}
+
+% Default values — all are meant to be overridden with \renewcommand.
+\newcommand*{\firstPageTitle}{}
+\newcommand*{\runningTitle}{}
+\newcommand*{\headerRight}{}
+\newcommand*{\footerLeft}{}
+\newcommand*{\footerRight}{}
+\newcommand*{\lastPageNote}{}
+
+\fancypagestyle{resume}{%
+  \fancyhf{}%
+  \renewcommand{\headrule}{{\color{accentcolor!25}\hrule height 0.4pt}}%
+  \fancyhead[L]{\small\bfseries\color{accentcolor}%
+    \ifnum\value{page}=1\relax\firstPageTitle\else\runningTitle\fi}%
+  \fancyhead[R]{\footnotesize\color{accentcolor!75}\headerRight}%
+  \renewcommand{\footrule}{\color{accentcolor!25}\hrule height 0.4pt\vskip 5pt}%
+  \fancyfoot[C]{%
+    \footnotesize\color{black!60}%
+    \makebox[\linewidth][l]{\footerLeft\hfill\footerRight}%
+    \ifdefempty{\lastPageNote}{}{\par\vspace{3pt}\raggedright\lastPageNote}%
+  }%
+}
